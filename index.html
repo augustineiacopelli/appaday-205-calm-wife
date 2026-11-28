@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="https://augustineiacopelli.github.io/appaday/icons/205.png">
+<meta name="apple-mobile-web-app-title" content="Calm Wife">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="https://augustineiacopelli.github.io/appaday/manifests/205.webmanifest">
+<script src="https://augustineiacopelli.github.io/appaday/save.js" defer></script>
+<title>Calm Wife</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:#0b1417}
+body{margin:0;background:#0b1417;color:#e9f2f3;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:clamp(1rem,3.8vw,1.125rem);line-height:1.5;min-height:100svh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:36rem;margin:0 auto;padding:1rem 1rem 2rem}
+h1,h2,h3{margin:0;line-height:1.2}
+h1{font-size:clamp(1.6rem,7vw,2.1rem);letter-spacing:.2px}
+.sub{margin:.25rem 0 0;color:#a9bfc3;font-size:clamp(.95rem,3.8vw,1.05rem)}
+.brand{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.logo{width:2.75rem;height:2.75rem;border-radius:.8rem;background:#2dd4bf;color:#04201c;display:grid;place-items:center;flex:none}
+.logo svg{width:1.7rem;height:1.7rem}
+label.fl{display:block;font-weight:600;margin:1rem 0 .35rem;font-size:clamp(.95rem,3.8vw,1.05rem)}
+input[type=text]{width:100%;min-height:2.9rem;padding:.6rem .85rem;background:#13242a;color:#e9f2f3;border:2px solid #2b4650;border-radius:.8rem;font:inherit}
+input[type=text]::placeholder{color:#8aa3a8}
+input[type=text]:focus{outline:none;border-color:#2dd4bf}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #2dd4bf;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.25rem 0 .25rem}
+.chip{min-height:2.75rem;padding:.4rem .95rem;border-radius:999px;background:#13242a;border:2px solid #2b4650;display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:clamp(.9rem,3.6vw,1rem)}
+.chip[aria-pressed=true]{background:#2dd4bf;border-color:#2dd4bf;color:#04201c}
+.dot{width:.8rem;height:.8rem;border-radius:50%;display:inline-block;flex:none}
+.d-red{background:#ff6b6b}.d-amber{background:#fbbf24}.d-green{background:#4ade80}.d-blue{background:#60a5fa}
+.group{margin-top:1.25rem}
+.group h2{font-size:clamp(1.05rem,4.4vw,1.2rem);display:flex;align-items:center;gap:.5rem}
+.group p{margin:.15rem 0 .6rem;color:#a9bfc3;font-size:clamp(.85rem,3.4vw,.95rem)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.4rem,1fr));gap:.5rem}
+.tile{min-height:5.4rem;padding:.6rem .35rem;background:#13242a;border:2px solid #2b4650;border-radius:.9rem;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.4rem;text-align:center}
+.tile:active{background:#1a3139}
+.tile .ico{width:2.4rem;height:2.4rem;display:grid;place-items:center;flex:none}
+.tile svg{width:2rem;height:2rem}
+.tile .lbl{font-size:clamp(.78rem,3.1vw,.88rem);line-height:1.2;overflow-wrap:anywhere;color:#e9f2f3}
+.c-red .ico{color:#ff6b6b}.c-red{border-color:#7a3a3a}
+.c-amber .ico{color:#fbbf24}.c-amber{border-color:#7a6320}
+.c-green .ico{color:#4ade80}.c-green{border-color:#2f6a46}
+.c-blue .ico{color:#60a5fa}.c-blue{border-color:#2f5a8a}
+.codebox{display:flex;gap:.5rem}
+.codebox input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.08em}
+.btn{min-height:2.9rem;padding:.55rem 1.1rem;border-radius:.8rem;background:#2dd4bf;color:#04201c;border:2px solid #2dd4bf;font-weight:700}
+.btn.ghost{background:transparent;color:#e9f2f3;border-color:#2b4650}
+.btn.big{min-height:3.25rem;font-size:clamp(1.05rem,4.4vw,1.2rem);width:100%}
+.hint{min-height:1.5rem;margin:.4rem 0 0;color:#ffd58a;font-size:clamp(.88rem,3.5vw,.98rem)}
+.foot{margin-top:2rem;padding-top:1rem;border-top:1px solid #23383f;color:#a9bfc3;font-size:clamp(.82rem,3.3vw,.92rem)}
+.banner{display:flex;align-items:center;gap:.85rem;padding:1rem;border-radius:1rem;margin:1rem 0}
+.banner svg{width:3rem;height:3rem;flex:none}
+.banner .vt{font-size:clamp(1.25rem,5.6vw,1.6rem);font-weight:800;line-height:1.15}
+.banner .vs{font-size:clamp(.85rem,3.4vw,.95rem);margin-top:.15rem}
+.v-go{background:#86e0a6;color:#08210f}
+.v-week{background:#fbbf24;color:#261a00}
+.v-stop{background:#ff6f61;color:#2a0703}
+.v-none{background:#2b4650;color:#e9f2f3}
+.who{display:flex;align-items:center;gap:.75rem}
+.who .ico{width:2.6rem;height:2.6rem;flex:none}
+.who svg{width:100%;height:100%}
+.who h2{font-size:clamp(1.3rem,5.6vw,1.6rem)}
+.who .meta{color:#a9bfc3;font-size:clamp(.85rem,3.4vw,.95rem)}
+.sec{margin-top:1.1rem;padding:.9rem 1rem;background:#13242a;border-radius:.9rem}
+.sec h3{font-size:clamp(.82rem,3.3vw,.9rem);text-transform:uppercase;letter-spacing:.08em;color:#7fe3d4;margin-bottom:.3rem}
+.sec p{margin:0}
+.script{white-space:pre-wrap;background:#0b1417;border:1px solid #2b4650;border-radius:.7rem;padding:.7rem .8rem;margin:.2rem 0 .7rem}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:3rem;margin-top:1rem;padding:.5rem .9rem;background:#13242a;border:2px solid #2b4650;border-radius:.9rem;text-align:left;font-weight:600}
+.toggle .sw{width:3rem;height:1.75rem;border-radius:999px;background:#2b4650;position:relative;flex:none;transition:background .15s}
+.toggle .sw::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.35rem;height:1.35rem;border-radius:50%;background:#e9f2f3;transition:transform .15s}
+.toggle[aria-checked=true]{border-color:#ff6f61}
+.toggle[aria-checked=true] .sw{background:#ff6f61}
+.toggle[aria-checked=true] .sw::after{transform:translateX(1.25rem)}
+.toggle .st{font-size:clamp(.82rem,3.3vw,.9rem);color:#a9bfc3;font-weight:500}
+svg.pic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="home" class="view">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg class="pic" viewBox="0 0 24 24"><path d="M5 12l1.5-4.5h11L19 12v5H5z"/><path d="M7 17v2M17 17v2M7.5 14.5h.01M16.5 14.5h.01"/></svg></div>
+      <div>
+        <h1>Calm Wife</h1>
+        <p class="sub">Tap the light on your dashboard. Get a plain answer.</p>
+      </div>
+    </div>
+
+    <label class="fl" for="car">Your car (optional)</label>
+    <input type="text" id="car" placeholder="Year, make and model" autocomplete="off" maxlength="60">
+
+    <label class="fl" id="chiplabel">Show only one color (optional)</label>
+    <div class="chips" id="chips" role="group" aria-labelledby="chiplabel"></div>
+
+    <div id="groups"></div>
+
+    <label class="fl" for="code">Have a code from a scan tool? Type it here</label>
+    <div class="codebox">
+      <input type="text" id="code" placeholder="Example: P0420" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10">
+      <button class="btn" id="codego" type="button">Check</button>
+    </div>
+    <p class="hint" id="hint" role="status" aria-live="polite"></p>
+  </div>
+
+  <div id="result" class="view" hidden>
+    <button class="btn ghost big" id="back" type="button">Back to all lights</button>
+    <div id="card" tabindex="-1"></div>
+    <button class="btn ghost big" id="back2" type="button" style="margin-top:1.25rem">Back to all lights</button>
+  </div>
+
+  <div class="foot">General guidance only, not a diagnosis. A red light always means stop safely and call for help.</div>
+</div>
+
+<script>
+var DATA = {
+SYMBOLS: [
+{id:"oil",name:"Oil pressure",color:"red",verdict:"stop",
+ svg:"M12 3c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z M12 16a2 2 0 0 0 2-2",
+ why:"The engine is not getting enough oil pressure. Without it, metal parts grind together and the engine can be ruined in minutes.",
+ now:"Signal, pull over somewhere safe, turn the engine off and leave it off. Wait ten minutes, then check the oil level on the dipstick. Do not keep driving, even if the light goes out.",
+ cost:"Adding oil: $10 to $20. A failed sensor or pump: $150 to $1,000. A damaged engine: $3,000 or more, which is why stopping fast matters.",
+ script:"My {car} showed the red oil pressure light while I was driving, so I stopped and shut it off. Please check the oil level, the oil pressure sensor and the oil pump. I have not driven it since."},
+{id:"battery",name:"Battery and charging",color:"red",verdict:"stop",
+ svg:"M3 8h18v11H3z M7 5v3 M17 5v3 M7 13.5h4 M14 13.5h4 M16 11.5v4",
+ why:"The car is not charging its battery. It is running on stored power and will die, often within 15 to 30 minutes, taking the lights and power steering with it.",
+ now:"Turn off the radio, air conditioning and anything extra. Find a safe place to stop. If home or a shop is only a few minutes away you may go straight there, but do not shut the engine off on the way because it may not restart.",
+ cost:"A new battery: $150 to $350. A new alternator: $400 to $900. A loose or corroded cable: often under $100.",
+ script:"The red battery light came on while I was driving my {car}. Please test the battery, the alternator output, the belt and the cables."},
+{id:"coolant",name:"Coolant temperature",color:"red",verdict:"stop",
+ svg:"M10 4a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z M3 19c2-2 3 2 5 0 M16 19c2-2 3 2 5 0",
+ why:"The engine is overheating. Driving on can warp the engine and cost thousands of dollars.",
+ now:"Turn the heater to full hot while you pull over, since it pulls heat from the engine. Turn the engine off. Do not open the radiator or coolant cap, it is under pressure and can burn you badly. Wait at least 30 minutes, and call for a tow if there is steam or a sweet smell.",
+ cost:"Coolant top up: $20. Thermostat or hose: $150 to $400. Water pump or radiator: $400 to $1,200. A warped engine: $3,000 or more.",
+ script:"My {car} overheated and the red coolant temperature light came on. I stopped and turned it off. Please pressure test the cooling system and check the coolant level, thermostat, water pump, radiator and fan."},
+{id:"brake",name:"Brake system",color:"red",verdict:"stop",
+ svg:"M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z M12 9v4 M12 15.5v.5 M4.5 7a9 9 0 0 0 0 10 M19.5 7a9 9 0 0 1 0 10",
+ why:"This can mean the parking brake is still on, the brake fluid is low, or the brakes themselves have a problem. A real brake problem can mean the car does not stop when you need it to.",
+ now:"First check that the parking brake is fully released. If the light stays on, press the pedal gently. If the pedal feels soft or sinks, or the car stops poorly, pull over and call for a tow. Do not drive on weak brakes.",
+ cost:"Brake fluid: $15 to $30, but low fluid usually means a leak or worn pads. Brake line or caliper repair: $150 to $500. Master cylinder: $300 to $800.",
+ script:"The red brake warning light is on in my {car}. The parking brake is off. Please check the brake fluid level, look for leaks, and inspect the pads, calipers and master cylinder."},
+{id:"airbag",name:"Airbag",color:"red",verdict:"week",
+ svg:"M12 3.5a2 2 0 1 0 .01 0 M12 9v6l-3 5 M12 15l3 5 M5.5 12a7 7 0 0 0 13 0",
+ why:"The airbag system has found a fault. The car drives normally, but the airbags may not open in a crash.",
+ now:"The car is fine to drive to a shop. Make sure everyone is buckled in and book a check this week. Do not wait for the light to clear on its own. If you are unsure about anything, stop safely and call for help.",
+ cost:"Reading the fault: free to $100. A seat sensor or clock spring: $150 to $500. A crash module: $500 to $1,200.",
+ script:"The airbag light is on in my {car}. Please scan the airbag system for fault codes and check the seat sensors, the clock spring and the connectors."},
+{id:"seatbelt",name:"Seat belt",color:"red",verdict:"go",
+ svg:"M12 3.5a2 2 0 1 0 .01 0 M7 21v-8a5 5 0 0 1 10 0v8 M7 11l10 8",
+ why:"A seat belt is not buckled, or the car thinks one is not.",
+ now:"Buckle every belt, including back seat passengers. A heavy bag on a seat can also trigger the light, so move it to the floor. If you are moving, wait until you can stop safely before you buckle.",
+ cost:"Free if it was a buckle. A faulty buckle switch or seat sensor: $100 to $300.",
+ script:"The seat belt light stays on in my {car} even when everyone is buckled. Please check the buckle switches and the seat sensors."},
+{id:"door",name:"Door open",color:"red",verdict:"stop",
+ svg:"M5 3h10v18H5z M15 6l4 2v10l-4 3 M11 12h.01",
+ why:"A door, the trunk or the hood is not fully latched. It can swing open while you drive.",
+ now:"Pull over safely. Check every door, the trunk and the hood, and shut each one firmly. If the light stays on with everything closed, a latch sensor is faulty and the car is still fine to drive.",
+ cost:"Free if something was ajar. A latch switch: $50 to $250.",
+ script:"The door open light stays on in my {car} though every door, the trunk and the hood are shut. Please check the latch switches."},
+
+{id:"check",name:"Check engine",color:"amber",verdict:"week",
+ svg:"M4 9h3l1-2h6l1 2h3v7h-3l-1 2H8l-1-2H4z M2 11v3 M22 11v3",
+ why:"The engine computer found a problem with the engine, fuel or exhaust system. Often it is small, like a loose gas cap, but it can also be a problem that is growing.",
+ now:"Make sure the gas cap is tight, turn it until it clicks. Drive gently and avoid hard acceleration and towing. Get the code read, most auto parts stores do it free, then type it into the code box on this page.",
+ cost:"Gas cap: $0 to $20. Sensors: $100 to $400. Spark plugs or coils: $150 to $600. Catalytic converter: $1,000 to $2,500.",
+ script:"The check engine light is on in my {car} and it is steady, not flashing. Please read the trouble codes and tell me what is causing it and how urgent it is.",
+ flash:{
+  why:"A flashing check engine light means the engine is misfiring badly enough to damage the catalytic converter, which costs thousands of dollars to replace.",
+  now:"Ease off the gas, find a safe place to stop and turn the engine off. Do not keep driving. Call for a tow or roadside help.",
+  cost:"A tow: $75 to $200. Plugs or coils: $150 to $600. Driving on can add $1,000 to $2,500 for a catalytic converter.",
+  script:"The check engine light was flashing in my {car}, so I stopped driving. Please check for misfire codes and inspect the spark plugs, ignition coils and fuel injectors."}},
+{id:"tire",name:"Tire pressure",color:"amber",verdict:"week",
+ svg:"M5 8c-2 3-2 5 0 8 M19 8c2 3 2 5 0 8 M7 17c3 2 7 2 10 0 M7 7c3-2 7-2 10 0 M12 9v4 M12 15v.5",
+ why:"One or more tires are low on air, usually from cold weather or a slow leak.",
+ now:"Look at all four tires. If one looks flat or the car pulls to one side, stop safely and use the spare or call for help. Otherwise drive gently to a gas station air pump, check the pressure against the sticker inside the driver door and fill each tire.",
+ cost:"Air: free to $2. A tire patch: $20 to $40. A new tire: $100 to $300. A pressure sensor: $50 to $150.",
+ script:"The tire pressure light is on in my {car}. Please check all four tires for leaks or nails, set the pressures to the door sticker and check the pressure sensors."},
+{id:"abs",name:"ABS",color:"amber",verdict:"week",
+ svg:"M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z M4.5 7a8 8 0 0 0 0 10 M19.5 7a8 8 0 0 1 0 10 M9.5 12h5",
+ why:"The anti lock brake system is off. Your normal brakes still work, but the wheels can lock up in a hard stop on wet or icy roads.",
+ now:"Keep driving, leave extra space and brake early and gently. If the red brake light is also on, pull over and call for help.",
+ cost:"A wheel speed sensor: $100 to $300. An ABS module: $500 to $1,500.",
+ script:"The ABS light is on in my {car}. Please scan the ABS system and check the wheel speed sensors and their wiring."},
+{id:"stability",name:"Stability and traction control",color:"amber",verdict:"week",
+ svg:"M5 12l1.5-4h11l1.5 4v4H5z M7 16v2 M17 16v2 M3 21c3-2 5 2 8 0s5 2 8 0",
+ why:"This light flashes briefly when the car is catching a skid, which is normal. If it stays on, the system was switched off or has a fault.",
+ now:"If it flashes on a wet or icy road, ease off the gas, that is the system working. If it stays on, check that you did not press the off button, then restart the car. If it remains, drive gently and book a check.",
+ cost:"A sensor or switch: $100 to $350. A steering angle sensor: $200 to $600.",
+ script:"The stability and traction control light stays on in my {car}. Please scan for codes and check the wheel speed sensors and the steering angle sensor."},
+{id:"fuel",name:"Low fuel",color:"amber",verdict:"go",
+ svg:"M5 21V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v16 M4 21h11 M7 8h5 M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3",
+ why:"The tank is nearly empty, usually with about one to two gallons left.",
+ now:"Head to a gas station now. Turn off extras like air conditioning, drive smoothly, and do not count on a set number of miles still being left.",
+ cost:"The price of a tank of gas. Running completely dry can ruin the fuel pump, a $500 to $1,000 repair.",
+ script:"The low fuel light in my {car} comes on far too early or too late. Please check the fuel level sensor and gauge."},
+{id:"steering",name:"Power steering",color:"amber",verdict:"week",
+ svg:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3 12h6 M15 12h6 M12 15v6",
+ why:"The steering assist has a fault, so the wheel may feel very heavy, especially at low speed and in parking lots.",
+ now:"You can still steer, it just takes much more effort. Slow down, take turns wide and drive straight to a shop. If the steering locks up or the wheel jerks, stop safely and call for help.",
+ cost:"Fluid: $15 to $30. A pump or steering rack repair: $400 to $1,500. An electric assist fault: $200 to $1,200.",
+ script:"The power steering light is on in my {car} and the wheel feels heavy. Please check the fluid, the pump or electric assist motor, and scan for codes."},
+{id:"service",name:"Service due",color:"amber",verdict:"go",
+ svg:"M15 4a4 4 0 0 0-4 5L4 16a2 2 0 0 0 4 4l7-7a4 4 0 0 0 5-4l-3 3-3-1-1-3z",
+ why:"The car is reminding you that a scheduled service, like an oil change, is due. It is not a fault.",
+ now:"Nothing urgent. Look at the sticker on the windshield or your manual for the last service, and book the next one within a few weeks.",
+ cost:"An oil change: $50 to $120. A larger service: $200 to $600.",
+ script:"The service due light came on in my {car}. Please do the scheduled maintenance and reset the reminder afterward."},
+{id:"master",name:"Master warning",color:"amber",verdict:"week",
+ svg:"M12 3l10 18H2z M12 9.5v5 M12 17.5v.5",
+ why:"This is a general alert that something needs attention. Many cars show a message on the display that says exactly what.",
+ now:"Look at the message screen between the dials. Read what it says, then find that light on this page. If there is no message, drive gently and have it checked.",
+ cost:"It depends on the cause. Reading the message and codes is often free to $100.",
+ script:"The master warning triangle is on in my {car}. The message on the display says: (read the message here). Please check the cause."},
+{id:"washer",name:"Washer fluid",color:"amber",verdict:"go",
+ svg:"M3 17c5-9 13-9 18 0z M12 3v2 M7 5l1 2 M17 5l-1 2",
+ why:"The windshield washer tank is low.",
+ now:"Fill the tank with washer fluid at your next stop. Do not use plain water in winter, since it can freeze. The cap under the hood has a windshield symbol on it.",
+ cost:"A jug of washer fluid: $3 to $6.",
+ script:"The washer fluid light stays on in my {car} after I filled the tank. Please check the level sensor and the washer pump."},
+{id:"pads",name:"Brake pad wear",color:"amber",verdict:"week",
+ svg:"M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z M4 8v1.5 M4 11.5v1 M4 14.5v1.5 M20 8v1.5 M20 11.5v1 M20 14.5v1.5",
+ why:"The brake pads are thin and will soon need replacing.",
+ now:"Brake gently and leave extra space. Book a brake inspection this week. Squealing or grinding means you need it sooner, so do not wait.",
+ cost:"Pads: $150 to $300 per axle. Pads and rotors: $300 to $700 per axle.",
+ script:"The brake pad wear light is on in my {car}. Please measure the pads and rotors and tell me how much life is left."},
+{id:"dpf",name:"Diesel particulate filter",color:"amber",verdict:"week",
+ svg:"M4 8h16v8H4z M2 12h2 M20 12h2 M8 11h.01 M12 11h.01 M16 11h.01 M8 14h.01 M12 14h.01 M16 14h.01",
+ why:"On a diesel, the exhaust soot filter is getting full. It cleans itself on longer highway drives, but short trips can clog it.",
+ now:"If it is safe, drive on a highway at a steady speed for 20 to 30 minutes so the filter can burn clean. If the light stays on or a power loss message appears, book a check.",
+ cost:"A forced clean: $100 to $300. A new filter: $1,000 to $3,500.",
+ script:"The diesel particulate filter light is on in my {car}. I tried a long highway drive. Please check the filter and run a forced clean if needed."},
+
+{id:"turn",name:"Turn signal",color:"green",verdict:"go",
+ svg:"M10 7l-6 5 6 5z M14 7l6 5-6 5z",
+ why:"A turn signal is blinking, or you left one on.",
+ now:"Switch it off after your turn. If it blinks very fast, a bulb on that side is probably burned out.",
+ cost:"A bulb: $5 to $20.",
+ script:"The turn signal in my {car} blinks very fast. Please check the bulbs and the flasher on that side."},
+{id:"headlights",name:"Headlights",color:"green",verdict:"go",
+ svg:"M3 12a8 6 0 0 0 8 6V6a8 6 0 0 0-8 6z M14 8l7 2 M14 12l7 2 M14 16l7 2",
+ why:"Your headlights or parking lights are on.",
+ now:"Nothing to fix. Switch them off when you park so the battery does not drain.",
+ cost:"Free.",
+ script:"The headlights in my {car} stay on after I turn the switch off. Please check the light switch and relay."},
+{id:"cruise",name:"Cruise control",color:"green",verdict:"go",
+ svg:"M3 17a9 9 0 0 1 18 0 M12 17l4-6 M7 17h.01 M12 8h.01 M17 17h.01",
+ why:"Cruise control is switched on and holding a speed.",
+ now:"Nothing to fix. Tap the brake or press the cancel button to turn it off. Avoid it on wet, icy or twisty roads.",
+ cost:"Free.",
+ script:"The cruise control in my {car} will not turn on or keeps switching off. Please check the switch and the brake pedal sensor."},
+{id:"eco",name:"Eco mode",color:"green",verdict:"go",
+ svg:"M5 19c0-9 5-14 15-14 0 10-5 15-14 15 M5 19l8-8",
+ why:"The car is in a fuel saving mode. It may feel a little slower, which is normal.",
+ now:"Nothing to fix. Press the eco button if you want full response back.",
+ cost:"Free.",
+ script:"The eco light in my {car} stays on and I did not press the eco button. Please check the switch and the settings."},
+{id:"fog",name:"Fog lights",color:"green",verdict:"go",
+ svg:"M7 6a6 6 0 0 0 0 12z M11 8l8 1 M11 12h8 M11 16l8-1",
+ why:"Your fog lights are on.",
+ now:"Switch them off when the fog clears, because they can dazzle other drivers on clear roads.",
+ cost:"Free. A fog bulb: $10 to $30.",
+ script:"The fog lights in my {car} will not turn off or on. Please check the switch, relay and bulbs."},
+
+{id:"high",name:"High beam",color:"blue",verdict:"go",
+ svg:"M3 12a8 6 0 0 0 8 6V6a8 6 0 0 0-8 6z M14 6h7 M14 10h7 M14 14h7 M14 18h7",
+ why:"Your bright headlights are on.",
+ now:"Switch to low beams when you see oncoming cars or when you are following another car.",
+ cost:"Free.",
+ script:"The high beam light in my {car} stays on when the lights are switched to low. Please check the headlight stalk and the dimmer switch."},
+{id:"cold",name:"Cold engine",color:"blue",verdict:"go",
+ svg:"M8 4a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z M16 6l4 4 M20 6l-4 4 M18 5v6 M15 8h6",
+ why:"The engine has not warmed up yet.",
+ now:"Drive gently and avoid hard acceleration until the light goes out, usually within a few minutes.",
+ cost:"Free. If it never goes out in warm weather, a thermostat costs $150 to $400.",
+ script:"The blue cold engine light in my {car} stays on long after the engine warms up. Please check the thermostat and coolant temperature sensor."}
+],
+CODES: {
+P0420:{name:"Catalytic converter below efficiency, bank 1",color:"amber",verdict:"week",
+ why:"The exhaust cleaner is not working as well as it should. Very often an oxygen sensor or a small exhaust leak is to blame before the converter itself.",
+ now:"The car is safe to drive. Keep up with your oil changes and get it looked at within a week or two. Ask the shop to test the oxygen sensors before replacing the converter.",
+ cost:"Oxygen sensor: $150 to $350. Catalytic converter: $1,000 to $2,500.",
+ script:"My {car} has code P0420, catalytic converter efficiency. Before replacing the converter, can you test the oxygen sensors and look for exhaust leaks?"},
+P0430:{name:"Catalytic converter below efficiency, bank 2",color:"amber",verdict:"week",
+ why:"The exhaust cleaner on the second side of the engine is not working as well as it should. An oxygen sensor or a small exhaust leak is often the real cause.",
+ now:"The car is safe to drive. Get it looked at within a week or two, and ask the shop to test the oxygen sensors before replacing the converter.",
+ cost:"Oxygen sensor: $150 to $350. Catalytic converter: $1,000 to $2,500.",
+ script:"My {car} has code P0430, catalytic converter efficiency on bank 2. Before replacing the converter, can you test the oxygen sensors and look for exhaust leaks?"},
+P0171:{name:"Fuel mix too lean, bank 1",color:"amber",verdict:"week",
+ why:"The engine is getting too much air or not enough fuel. Common causes are a vacuum leak, a dirty air flow sensor or a weak fuel pump.",
+ now:"Safe to drive gently. Check that the oil cap and dipstick are seated and that the air filter is not clogged. Book a check this week.",
+ cost:"A vacuum hose or a sensor cleaning: $50 to $200. A fuel pump: $500 to $1,000.",
+ script:"My {car} has code P0171, fuel mix too lean on bank 1. Please check for vacuum leaks, the air flow sensor and the fuel pressure."},
+P0174:{name:"Fuel mix too lean, bank 2",color:"amber",verdict:"week",
+ why:"The second side of the engine is getting too much air or not enough fuel. Common causes are a vacuum leak, a dirty air flow sensor or a weak fuel pump.",
+ now:"Safe to drive gently. Check that the oil cap and dipstick are seated and book a check this week.",
+ cost:"A vacuum hose or a sensor cleaning: $50 to $200. A fuel pump: $500 to $1,000.",
+ script:"My {car} has code P0174, fuel mix too lean on bank 2. Please check for vacuum leaks, the air flow sensor and the fuel pressure."},
+P0172:{name:"Fuel mix too rich, bank 1",color:"amber",verdict:"week",
+ why:"The engine is getting too much fuel or too little air. A leaking injector, a dirty air filter or a faulty sensor are common causes. It wastes gas and can harm the catalytic converter over time.",
+ now:"Safe to drive gently. Check whether the air filter is dirty, and book a check this week. If you smell raw gas, have it looked at sooner.",
+ cost:"An air filter: $20 to $50. A sensor: $100 to $400. Injector repair: $200 to $800.",
+ script:"My {car} has code P0172, fuel mix too rich on bank 1. Please check the air filter, the air flow sensor, the oxygen sensors and the injectors."},
+P0175:{name:"Fuel mix too rich, bank 2",color:"amber",verdict:"week",
+ why:"The second side of the engine is getting too much fuel or too little air. A leaking injector, a dirty air filter or a faulty sensor are common causes.",
+ now:"Safe to drive gently. Check whether the air filter is dirty, and book a check this week.",
+ cost:"An air filter: $20 to $50. A sensor: $100 to $400. Injector repair: $200 to $800.",
+ script:"My {car} has code P0175, fuel mix too rich on bank 2. Please check the air filter, the air flow sensor, the oxygen sensors and the injectors."},
+P0300:{name:"Random misfire",color:"amber",verdict:"week",
+ why:"The engine is misfiring in more than one cylinder, so it may shake or hesitate. Worn spark plugs, weak ignition coils or a fuel or air problem are the usual causes.",
+ now:"Ease off the gas and avoid towing. If the check engine light starts flashing, stop safely and call for a tow.",
+ cost:"Spark plugs: $100 to $300. Ignition coils: $150 to $600. A fuel or air problem: $100 to $800.",
+ script:"My {car} has code P0300, a random misfire. Please check the spark plugs, ignition coils, fuel injectors and look for vacuum leaks."},
+P0128:{name:"Engine slow to warm up",color:"amber",verdict:"week",
+ why:"The engine is taking too long to reach normal temperature, usually because the thermostat is stuck open. You may notice weak heat from the vents and worse gas mileage.",
+ now:"Safe to drive. Watch the temperature gauge, and book a check within a couple of weeks.",
+ cost:"A thermostat: $150 to $400.",
+ script:"My {car} has code P0128, coolant below thermostat temperature. Please check the thermostat and the coolant temperature sensor."},
+P0442:{name:"Small leak in the fuel vapor system",color:"green",verdict:"go",
+ why:"There is a small leak in the system that traps gas fumes. Most often it is a loose or worn gas cap.",
+ now:"Tighten the gas cap until it clicks. The light can take a few days of driving to clear. If it comes back, have it checked.",
+ cost:"A gas cap: $10 to $25. A hose or valve: $100 to $400.",
+ script:"My {car} has code P0442, a small fuel vapor leak. I tightened the gas cap. Please check the cap seal, hoses and the vent valve."},
+P0455:{name:"Large leak in the fuel vapor system",color:"green",verdict:"go",
+ why:"There is a large leak in the system that traps gas fumes. The usual cause is a gas cap that was left loose, left off or has a cracked seal.",
+ now:"Check that the gas cap is on and tighten it until it clicks. The light can take a few days of driving to clear. If it stays on, have it checked.",
+ cost:"A gas cap: $10 to $25. A hose or valve: $100 to $400.",
+ script:"My {car} has code P0455, a large fuel vapor leak. I checked the gas cap. Please smoke test the system and check the hoses and the vent valve."},
+P0456:{name:"Very small leak in the fuel vapor system",color:"green",verdict:"go",
+ why:"There is a very small leak in the system that traps gas fumes. It is often a gas cap that is slightly worn.",
+ now:"Tighten the gas cap until it clicks, or try a new cap. The light can take a few days of driving to clear.",
+ cost:"A gas cap: $10 to $25. Finding a tiny leak at a shop: $100 to $150.",
+ script:"My {car} has code P0456, a very small fuel vapor leak. Please smoke test the system and check the gas cap seal."},
+P0441:{name:"Fuel vapor purge flow wrong",color:"green",verdict:"go",
+ why:"The valve that sends gas fumes into the engine is not working right. It rarely affects how the car drives.",
+ now:"Safe to drive. Check the gas cap and book a check at your next service.",
+ cost:"A purge valve: $80 to $300.",
+ script:"My {car} has code P0441, vapor purge flow incorrect. Please check the purge valve and the vapor lines."},
+P0401:{name:"Exhaust recirculation flow too low",color:"amber",verdict:"week",
+ why:"A valve that sends some exhaust back into the engine to cut emissions is clogged or stuck. You may notice a rough idle or pinging noises.",
+ now:"Safe to drive gently. Book a check within a couple of weeks.",
+ cost:"Cleaning the passages: $100 to $300. A new valve: $150 to $600.",
+ script:"My {car} has code P0401, exhaust recirculation flow insufficient. Please check the recirculation valve and its passages for clogging."},
+P0101:{name:"Air flow sensor out of range",color:"amber",verdict:"week",
+ why:"The sensor that measures air entering the engine is dirty or failing. It can cause hesitation, rough running or poor gas mileage.",
+ now:"Safe to drive gently. Book a check this week. A can of air flow sensor cleaner is a cheap first try if you are handy.",
+ cost:"Cleaning: $10 to $100. A new sensor: $150 to $400.",
+ script:"My {car} has code P0101, air flow sensor range problem. Please clean or test the air flow sensor and check for air leaks after the sensor."},
+P0102:{name:"Air flow sensor low input",color:"amber",verdict:"week",
+ why:"The sensor that measures air entering the engine is sending a very low reading. A dirty sensor, a loose wire or a failing sensor can cause it, along with hesitation or rough running.",
+ now:"Safe to drive gently. Book a check this week.",
+ cost:"Cleaning: $10 to $100. A new sensor: $150 to $400.",
+ script:"My {car} has code P0102, air flow sensor low input. Please check the sensor, its wiring and its connector."},
+P0113:{name:"Intake air temperature sensor high input",color:"amber",verdict:"week",
+ why:"A small sensor that reads the temperature of the air entering the engine is sending an odd reading. The car usually runs fine, though gas mileage may drop.",
+ now:"Safe to drive. Book a check within a couple of weeks.",
+ cost:"A sensor: $50 to $200.",
+ script:"My {car} has code P0113, intake air temperature sensor high input. Please check the sensor, its wiring and its connector."},
+P0131:{name:"Oxygen sensor low voltage, bank 1 sensor 1",color:"amber",verdict:"week",
+ why:"An oxygen sensor before the catalytic converter is reading low. It can hurt gas mileage and, over time, damage the converter.",
+ now:"Safe to drive. Book a check within a week or two.",
+ cost:"An oxygen sensor: $150 to $350.",
+ script:"My {car} has code P0131, oxygen sensor low voltage on bank 1 sensor 1. Please test the sensor and check for exhaust leaks."},
+P0135:{name:"Oxygen sensor heater fault, bank 1 sensor 1",color:"amber",verdict:"week",
+ why:"The heater inside an oxygen sensor before the catalytic converter has failed. The sensor takes longer to work, which hurts gas mileage and emissions.",
+ now:"Safe to drive. Book a check within a week or two.",
+ cost:"An oxygen sensor: $150 to $350.",
+ script:"My {car} has code P0135, oxygen sensor heater circuit on bank 1 sensor 1. Please test the heater and check the wiring and fuse."},
+P0141:{name:"Oxygen sensor heater fault, bank 1 sensor 2",color:"amber",verdict:"week",
+ why:"The heater inside an oxygen sensor after the catalytic converter has failed. The car drives normally, but emissions checks may fail.",
+ now:"Safe to drive. Book a check within a couple of weeks.",
+ cost:"An oxygen sensor: $150 to $350.",
+ script:"My {car} has code P0141, oxygen sensor heater circuit on bank 1 sensor 2. Please test the heater and check the wiring and fuse."},
+P0335:{name:"Crankshaft position sensor fault",color:"amber",verdict:"week",
+ why:"The sensor that tells the engine computer how fast the engine is turning has a problem. It can cause stalling or a car that will not start.",
+ now:"Drive gently and avoid long trips until it is fixed. If the engine stalls or runs very rough, stop safely and call for a tow. Book a check this week.",
+ cost:"A sensor: $100 to $350.",
+ script:"My {car} has code P0335, crankshaft position sensor circuit. Please check the sensor, its wiring and the connector. It has stalled sometimes."},
+P0340:{name:"Camshaft position sensor fault",color:"amber",verdict:"week",
+ why:"The sensor that tells the engine computer when to fire the spark and fuel has a problem. It can cause rough running, stalling or hard starting.",
+ now:"Drive gently and avoid long trips until it is fixed. If the engine stalls or runs very rough, stop safely and call for a tow. Book a check this week.",
+ cost:"A sensor: $100 to $350.",
+ script:"My {car} has code P0340, camshaft position sensor circuit. Please check the sensor, its wiring and the connector."},
+P0506:{name:"Idle speed lower than expected",color:"amber",verdict:"week",
+ why:"The engine idles more slowly than it should, often because the throttle body is dirty or there is a vacuum leak. It may shake at stoplights.",
+ now:"Safe to drive. Book a check within a couple of weeks, and ask for the throttle body to be cleaned first.",
+ cost:"A throttle body cleaning: $75 to $150. A vacuum leak repair: $100 to $300.",
+ script:"My {car} has code P0506, idle speed lower than expected. Please clean the throttle body and check for vacuum leaks."},
+P0507:{name:"Idle speed higher than expected",color:"amber",verdict:"week",
+ why:"The engine idles faster than it should, often because of a vacuum leak or a dirty throttle body.",
+ now:"Safe to drive. Book a check within a couple of weeks, and ask for the throttle body to be cleaned and for a vacuum leak test.",
+ cost:"A throttle body cleaning: $75 to $150. A vacuum leak repair: $100 to $300.",
+ script:"My {car} has code P0507, idle speed higher than expected. Please check for vacuum leaks and clean the throttle body."},
+P0562:{name:"System voltage low",color:"amber",verdict:"week",
+ why:"The electrical system voltage is low. A weak battery or a failing alternator is the usual cause.",
+ now:"Turn off extras like the heated seats and the radio, and avoid lots of short trips. Get the battery and alternator tested this week. If the red battery light comes on, stop safely.",
+ cost:"A battery: $150 to $350. An alternator: $400 to $900.",
+ script:"My {car} has code P0562, system voltage low. Please test the battery and the alternator output and check the cables."},
+P0700:{name:"Transmission control system fault",color:"amber",verdict:"week",
+ why:"The transmission computer has stored its own code. The engine scan only shows that something is wrong, so a transmission scan is needed to find the real cause.",
+ now:"Drive gently. If it shifts hard, slips or stays in one gear, stop safely and call for a tow. Book a transmission scan this week.",
+ cost:"A scan: $100 to $150. Repairs range from $150 for a sensor to $3,000 or more for a major repair.",
+ script:"My {car} has code P0700, transmission control system. Please scan the transmission computer for its own codes and tell me what they say."},
+P0715:{name:"Transmission input speed sensor fault",color:"amber",verdict:"week",
+ why:"A sensor inside the transmission that measures input speed is not working right. The car may shift oddly or stay in one gear.",
+ now:"Drive gently. If it shifts hard, slips or stays in one gear, stop safely and call for a tow. Book a check this week.",
+ cost:"A sensor: $150 to $400.",
+ script:"My {car} has code P0715, input or turbine speed sensor circuit. Please check the sensor, its wiring and the transmission fluid."}
+}
+};
+(function(){
+  for (var n=1;n<=4;n++){
+    DATA.CODES["P030"+n]={name:"Cylinder "+n+" misfire",color:"amber",verdict:"week",
+      why:"Cylinder "+n+" is not firing properly, so the engine may shake or run rough. A worn spark plug or a weak ignition coil is the most common cause.",
+      now:"Ease off the gas and avoid towing. If the check engine light flashes, stop safely and call for a tow. Otherwise book a check this week.",
+      cost:"A plug or coil: $150 to $600. More if an injector or an engine part is involved.",
+      script:"My {car} has code P030"+n+", a cylinder "+n+" misfire. Please check the spark plug, ignition coil and injector on cylinder "+n+"."};
+  }
+})();
+
+var VERD = {
+  go:{label:"Keep driving",sub:"Nothing here needs you to stop.",icon:'<circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-7"/>'},
+  week:{label:"Get it checked this week",sub:"Safe to drive for now, but do not ignore it.",icon:'<path d="M12 2.5l10 18.5H2z"/><path d="M12 9.5v5M12 17.5v.5"/>'},
+  stop:{label:"Pull over now",sub:"Stop somewhere safe as soon as you can.",icon:'<path d="M8.2 2.5h7.6l5.7 5.7v7.6l-5.7 5.7H8.2l-5.7-5.7V8.2z"/><path d="M9 9l6 6M15 9l-6 6"/>'},
+  none:{label:"No verdict for this code",sub:"I do not have notes on this one yet.",icon:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/>'}
+};
+var GROUPS = [
+  {c:"red",title:"Red lights",note:"Something needs attention now."},
+  {c:"amber",title:"Amber lights",note:"Something needs checking soon."},
+  {c:"green",title:"Green lights",note:"A feature is switched on."},
+  {c:"blue",title:"Blue lights",note:"A simple status light."}
+];
+var CHIPS = [["red","Red"],["amber","Amber"],["green","Green"],["blue","Blue"]];
+var KEY = "appaday.205.car";
+
+function $(id){return document.getElementById(id);}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function svg(inner,cls){return '<svg class="pic '+(cls||"")+'" viewBox="0 0 24 24" aria-hidden="true">'+inner+'</svg>';}
+function symSvg(path){return svg('<path d="'+path+'"/>');}
+
+var filter = null, pushed = false, savedY = 0;
+
+function getCar(){var v=$("car").value.replace(/\s+/g," ").trim();return v;}
+function saveCar(){try{localStorage.setItem(KEY,$("car").value);}catch(e){}}
+function loadCar(){try{var v=localStorage.getItem(KEY);if(v)$("car").value=v;}catch(e){}}
+function fill(text){return text.replace(/\{car\}/g,getCar()||"car");}
+
+function renderChips(){
+  var box=$("chips");box.innerHTML="";
+  CHIPS.forEach(function(c){
+    var b=el("button","chip");b.type="button";
+    b.setAttribute("aria-pressed",filter===c[0]?"true":"false");
+    b.innerHTML='<span class="dot d-'+c[0]+'"></span>';
+    b.appendChild(document.createTextNode(c[1]));
+    b.onclick=function(){filter=(filter===c[0])?null:c[0];renderChips();renderGrid();};
+    box.appendChild(b);
+  });
+}
+function renderGrid(){
+  var host=$("groups");host.innerHTML="";
+  GROUPS.forEach(function(g){
+    if(filter&&filter!==g.c)return;
+    var items=DATA.SYMBOLS.filter(function(s){return s.color===g.c;});
+    var sec=el("section","group");
+    var h=el("h2");h.innerHTML='<span class="dot d-'+g.c+'"></span>';h.appendChild(document.createTextNode(g.title));
+    sec.appendChild(h);sec.appendChild(el("p",null,g.note));
+    var grid=el("div","grid");
+    items.forEach(function(s){
+      var b=el("button","tile c-"+s.color);b.type="button";b.setAttribute("data-id",s.id);
+      b.setAttribute("aria-label",s.name+", "+g.title.toLowerCase().replace("lights","light"));
+      b.innerHTML='<span class="ico">'+symSvg(s.svg)+'</span>';
+      b.appendChild(el("span","lbl",s.name));
+      b.onclick=function(){showSymbol(s);};
+      grid.appendChild(b);
+    });
+    sec.appendChild(grid);host.appendChild(sec);
+  });
+}
+
+function copyText(text,btn){
+  var done=function(){var o=btn.textContent;btn.textContent="Copied";setTimeout(function(){btn.textContent=o;},1600);};
+  var fallback=function(){
+    try{
+      var t=document.createElement("textarea");t.value=text;t.setAttribute("readonly","");
+      t.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(t);t.select();t.setSelectionRange(0,t.value.length);
+      var ok=document.execCommand("copy");document.body.removeChild(t);
+      if(ok)done();else btn.textContent="Press and hold the text to copy";
+    }catch(e){btn.textContent="Press and hold the text to copy";}
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}
+}
+
+function section(title,text){
+  var s=el("div","sec");s.appendChild(el("h3",null,title));s.appendChild(el("p",null,text));return s;
+}
+
+function buildCard(host,head,entry,flashing){
+  host.innerHTML="";
+  var eff=entry;
+  if(entry.flash&&flashing){eff={verdict:"stop",why:entry.flash.why,now:entry.flash.now,cost:entry.flash.cost,script:entry.flash.script};}
+  var v=VERD[eff.verdict||"none"];
+  var b=el("div","banner v-"+(eff.verdict||"none"));b.setAttribute("role","status");
+  b.innerHTML=svg(v.icon);
+  var bt=el("div");bt.appendChild(el("div","vt",v.label));bt.appendChild(el("div","vs",v.sub));
+  b.appendChild(bt);host.appendChild(b);
+  host.appendChild(head);
+  if(entry.flash){
+    var t=el("button","toggle");t.type="button";t.setAttribute("role","switch");
+    t.setAttribute("aria-checked",flashing?"true":"false");
+    var l=el("span");l.appendChild(el("span",null,"Is the light flashing?"));l.appendChild(document.createElement("br"));
+    l.appendChild(el("span","st",flashing?"Yes, it is flashing":"No, it stays steady"));
+    t.appendChild(l);t.appendChild(el("span","sw"));
+    t.onclick=function(){buildCard(host,head,entry,!flashing);};
+    host.appendChild(t);
+  }
+  host.appendChild(section("What it means",eff.why));
+  host.appendChild(section("Next five minutes",eff.now));
+  host.appendChild(section("What it may cost",eff.cost));
+  var ms=el("div","sec");ms.appendChild(el("h3",null,"What to tell the mechanic"));
+  var sc=fill(eff.script);
+  ms.appendChild(el("p","script",sc));
+  var cb=el("button","btn","Copy");cb.type="button";cb.onclick=function(){copyText(sc,cb);};
+  ms.appendChild(cb);host.appendChild(ms);
+}
+
+function showView(card){
+  savedY=window.pageYOffset||0;
+  $("home").hidden=true;$("result").hidden=false;
+  try{history.pushState({r:1},"");pushed=true;}catch(e){pushed=false;}
+  window.scrollTo(0,0);
+  try{$("card").focus({preventScroll:true});}catch(e){}
+}
+function showHome(fromPop){
+  $("result").hidden=true;$("home").hidden=false;pushed=false;
+  window.scrollTo(0,savedY);
+}
+function goBack(){if(pushed){try{history.back();return;}catch(e){}}showHome();}
+
+function showSymbol(s){
+  var head=el("div","who c-"+s.color);
+  var ic=el("span","ico");ic.innerHTML=symSvg(s.svg);head.appendChild(ic);
+  var tx=el("div");tx.appendChild(el("h2",null,s.name));
+  var meta={red:"Red warning light",amber:"Amber warning light",green:"Green indicator light",blue:"Blue indicator light"}[s.color];
+  tx.appendChild(el("div","meta",meta));head.appendChild(tx);
+  buildCard($("card"),head,s,false);
+  showView();
+}
+function showCode(code,entry){
+  var head=el("div","who");
+  var ic=el("span","ico");ic.style.color="#7fe3d4";ic.innerHTML=svg('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M7 14h4M13 10h4"/>');head.appendChild(ic);
+  var tx=el("div");tx.appendChild(el("h2",null,code));
+  tx.appendChild(el("div","meta",entry?entry.name:"Code not in my list"));head.appendChild(tx);
+  var e=entry||{
+    why:"This code is well formed, but I do not have plain language notes on it yet. Codes starting with P point to the engine or transmission.",
+    now:"Most auto parts stores will read codes for free, and they can often tell you more about this one. Write the code down and give it to the mechanic. If the car runs normally and no red light is on, it is usually safe to drive to the shop.",
+    cost:"Unknown until the cause is found. Ask the shop for an estimate before any work starts.",
+    script:"My {car} shows code "+code+". Please read all stored codes, tell me what each one means and what is urgent, and give me an estimate before you start."
+  };
+  buildCard($("card"),head,e,false);
+  showView();
+}
+
+function submitCode(){
+  var raw=$("code").value;
+  var code=raw.replace(/\s+/g,"").toUpperCase();
+  $("code").value=code;
+  var hint=$("hint");
+  if(!/^[A-Z][0-9]{4}$/.test(code)){
+    hint.textContent=code?"Codes are one letter followed by four digits, like P0420. Please check and try again.":"Type a code first. It is one letter followed by four digits, like P0420.";
+    return;
+  }
+  hint.textContent="";
+  showCode(code,DATA.CODES[code]||null);
+}
+
+$("car").addEventListener("input",saveCar);
+$("codego").addEventListener("click",submitCode);
+$("code").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();submitCode();}});
+$("code").addEventListener("input",function(){$("hint").textContent="";});
+$("back").addEventListener("click",goBack);
+$("back2").addEventListener("click",goBack);
+window.addEventListener("popstate",function(){if(!$("result").hidden)showHome(true);});
+loadCar();renderChips();renderGrid();
+</script>
+</body>
+</html>
